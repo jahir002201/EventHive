@@ -1,15 +1,15 @@
-import express from 'express';
-import dotenv from 'dotenv';
+import app from './app.js';
+import config from './config/env.js';
 
 
-const port = process.env.PORT || 5000;
+const PORT = config.PORT || 5000;
 
-const app = express();
+const main = async () => {
 
-app.get('/', (req, res) => {
-    res.send("I'm a Full Stack Developer!");
-});
+    app.listen(PORT, () => {
+        console.log(`Server is running on port http://localhost:${PORT}`);
+    });
 
-app.listen(port, () =>{
-    console.log(`Server is running on port http://localhost:${port}`);
-})
+};
+
+main();
