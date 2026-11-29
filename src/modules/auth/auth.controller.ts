@@ -13,10 +13,9 @@ const registerUser = async (req: Request, res: Response)=>{
             data: result,
         });
     }catch(error: any){
-        res.status(500).json({
+        res.status(error.statusCode).json({
             success: false,
-            message: error?.message,
-            error: error,
+            message: error.message,
         });
     }
 };
@@ -31,10 +30,9 @@ const loginUser = async (req: Request, res: Response)=>{
             data: result,
         });
     }catch(error: any){
-        res.status(500).json({
+        res.status(error.statusCode).json({
             success: false,
-            message: error?.message,
-            error: error,
+            message: error.message,
         });
     }
 };

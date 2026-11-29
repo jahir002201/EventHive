@@ -4,10 +4,24 @@ import config from "../../config/env.js";
 import type { ILoginPayload, IRegisterPayload } from "./auth.interface.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { AppError } from "../../utils/AppError.js";
 
 // Signup
 const registerUserDB = async(payload: IRegisterPayload)=>{
     const {name, email, password, role = "attendee"} = payload;
+
+    // Validation
+    if (!name || !email || !password) {
+        throw new AppError(400, "All fields are required");
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+        throw new AppError(400, "Invalid email address");
+    }
+
+    if (!["attendee", "organizer"].includes(role)) {
+        throw new AppError(400, "Invalid user role");
+    }
 
     const emailExists = await pool.query(
         "SELECT id FROM users WHERE email = $1",
@@ -15,7 +29,7 @@ const registerUserDB = async(payload: IRegisterPayload)=>{
     );
 
     if(emailExists.rows.length > 0){
-        throw new Error("Email already registered!");
+        throw new AppError(409, "Email already registered");
     }
 
     // Hash Password
@@ -25,10 +39,11 @@ const registerUserDB = async(payload: IRegisterPayload)=>{
     const result = await pool.query(
         `INSERT INTO USERS (name, email, password,role)
         VALUES ($1,$2,$3,$4)
-        RETURNING id, name, email, password, role, created_at, updated_at`,
+        RETURNING *`,
         [name, email, hashPassword, role]
     );
 
+    delete result.rows[0].password;
     return result.rows[0];
 }
 
@@ -36,13 +51,23 @@ const registerUserDB = async(payload: IRegisterPayload)=>{
 const loginUserDB = async(payload: ILoginPayload)=>{
     const {email, password} = payload;
 
+    // Validation
+    if (!email || !password) {
+        throw new AppError(400, "Email and password are required");
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+        throw new AppError(400, "Invalid email address");
+    }
+
+    // Uesr
     const result = await pool.query(
         "SELECT * FROM users WHERE email = $1",
         [email]
     );
 
     if(result.rows.length == 0){
-        throw new Error("Invalid Email or Password!");
+        throw new AppError(401, "Invalid email or password");
     }
 
     const user = result.rows[0];
@@ -51,7 +76,7 @@ const loginUserDB = async(payload: ILoginPayload)=>{
     const userPassword = await bcrypt.compare(password,user.password);
 
     if(!userPassword){
-        throw new Error("Invalid email or password");
+        throw new AppError(401, "Invalid email or password");
     }
 
     // JWT payload
