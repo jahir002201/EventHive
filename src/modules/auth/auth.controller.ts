@@ -9,7 +9,7 @@ const registerUser = async (req: Request, res: Response)=>{
         const result = await authservice.registerUserDB(req.body);
         res.status(201).json({
             success: true,
-            message: "User Register Successfully!",
+            message: "User Register Successfully",
             data: result,
         });
     }catch(error: any){
@@ -26,7 +26,7 @@ const loginUser = async (req: Request, res: Response)=>{
         const result = await authservice.loginUserDB(req.body);
         res.status(200).json({
             success: true,
-            message: "Login Successfully!",
+            message: "Login Successfully",
             data: result,
         });
     }catch(error: any){
