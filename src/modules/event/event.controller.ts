@@ -1,6 +1,5 @@
 import type {Request, Response} from 'express';
 import { eventService } from './event.service.js';
-import { AppError } from '../../utils/AppError.js';
 
 
 const createEvent = async(req: Request, res:Response)=>{
@@ -47,8 +46,44 @@ const getSingleEvent = async(req: Request, res: Response)=>{
     }
 };
 
+const updateEvent = async(req: Request, res: Response)=>{
+    try{
+        const result = await eventService.updateEventDB(Number(req.params.id), req.user?.id, req.body);
+        
+        res.status(200).json({
+            success: true,
+            message: "Event updated successfully",
+            data: result,
+        });
+    }catch(error: any){
+        res.status(error.statusCode).json({
+            success: false,
+            message: error.message,
+        });
+    }
+};
+
+const deleteEvent = async(req: Request, res: Response)=>{
+    try{
+        const result = await eventService.deleteEventDB(Number(req.params.id), req.user?.id);
+        
+        res.status(200).json({
+            success: true,
+            message: "Event deleted successfully",
+            data: null,
+        });
+    }catch(error: any){
+        res.status(error.statusCode).json({
+            success: false,
+            message: error.message,
+        });
+    }
+};
+
 export const eventController = {
     createEvent,
     getAllEvents,
     getSingleEvent,
+    updateEvent,
+    deleteEvent,
 };
