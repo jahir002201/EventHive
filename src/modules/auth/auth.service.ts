@@ -1,9 +1,8 @@
-import type { Jwt, JwtPayload } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import { pool } from "../../config/db.js";
 import config from "../../config/env.js";
 import type { ILoginPayload, IRegisterPayload } from "./auth.interface.js";
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
 import { AppError } from "../../utils/AppError.js";
 
 // Signup
