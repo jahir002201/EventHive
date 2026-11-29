@@ -47,7 +47,10 @@ const auth = (...roles: UserRole[])=>{
             next();
 
         }catch(error){
-            next(error);
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized access",
+            });
         }
     };
 };
