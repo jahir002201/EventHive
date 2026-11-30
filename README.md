@@ -85,7 +85,7 @@ PostgreSQL tables:
 
 ## Live Backend
 
-`YOUR_LIVE_BACKEND_URL`
+`https://event-hive-khaki.vercel.app/`
 
 ## Interview Video
 
