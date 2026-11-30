@@ -37,8 +37,7 @@ const registerUserDB = async(payload: IRegisterPayload)=>{
     // Create User
     const result = await pool.query(
         `INSERT INTO USERS (name, email, password,role)
-        VALUES ($1,$2,$3,$4)
-        RETURNING *`,
+        VALUES ($1,$2,$3,$4) RETURNING *`,
         [name, email, hashPassword, role]
     );
 
@@ -85,9 +84,7 @@ const loginUserDB = async(payload: ILoginPayload)=>{
     };
 
     // Generate JWT
-    const token = jwt.sign(jwtPayload, config.JWT_SECRET,{
-        expiresIn: "1d",
-    });
+    const token = jwt.sign(jwtPayload, config.JWT_SECRET,{expiresIn: "1d"});
 
     return {
         token,
@@ -100,7 +97,7 @@ const loginUserDB = async(payload: ILoginPayload)=>{
     };
 };
 
-export const authservice = {
+export const authService = {
     registerUserDB,
     loginUserDB,
 }
