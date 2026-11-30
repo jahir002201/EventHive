@@ -85,7 +85,7 @@ PostgreSQL tables:
 
 ## Live Backend
 
-`https://event-hive-khaki.vercel.app/`
+`https://eventhive-production-14c03441.up.railway.app/`
 
 ## Interview Video
 
