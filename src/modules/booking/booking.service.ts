@@ -40,7 +40,7 @@ const createBookingDB = async(payload: ICreateBooking, attendeeId: number)=>{
 
     // update seats
     await pool.query(
-        `UPDATE events SET available_seats = available_seats - $1 WHERE id = $2`,
+        `UPDATE events SET available_seats = available_seats - $1, updated_at = NOW() WHERE id = $2`,
         [payload.tickets_booked, payload.event_id]
     );
 
@@ -114,7 +114,7 @@ const cancelBookingDB = async(bookingId: number, userId: number)=>{
     // update available_seats
     await pool.query(
         `UPDATE events
-        SET available_seats = available_seats + $1
+        SET available_seats = available_seats + $1, updated_at = NOW()
         WHERE id = $2`,
         [booking.tickets_booked, booking.event_id]
     );

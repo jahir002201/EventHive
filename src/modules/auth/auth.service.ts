@@ -58,7 +58,7 @@ const loginUserDB = async(payload: ILoginPayload)=>{
         throw new AppError(400, "Invalid email address");
     }
 
-    // Uesr
+    // User check
     const result = await pool.query(
         "SELECT * FROM users WHERE email = $1",
         [email]
@@ -84,7 +84,7 @@ const loginUserDB = async(payload: ILoginPayload)=>{
     };
 
     // Generate JWT
-    const token = jwt.sign(jwtPayload, config.JWT_SECRET,{expiresIn: "1d"});
+    const token = jwt.sign(jwtPayload, config.JWT_SECRET,{expiresIn: config.JWT_EXPIRES_IN});
 
     return {
         token,
