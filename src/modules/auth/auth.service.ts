@@ -84,7 +84,7 @@ const loginUserDB = async(payload: ILoginPayload)=>{
     };
 
     // Generate JWT
-    const token = jwt.sign(jwtPayload, config.JWT_SECRET,{expiresIn: config.JWT_EXPIRES_IN});
+    const token = jwt.sign(jwtPayload, config.JWT_SECRET,{expiresIn: '7d'});
 
     return {
         token,

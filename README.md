@@ -129,10 +129,10 @@ Protected routes require an `Authorization` header containing a valid JWT token.
 **Example:**
 
 ```http
-Authorization: Bearer <JWT_TOKEN>
+Authorization: <JWT_TOKEN> or Authorization: Bearer <JWT_TOKEN>
 ```
 
-The API also accepts a token without the `Bearer` prefix.
+The API also accepts a token or without the `Bearer` prefix.
 
 ### User Roles
 
