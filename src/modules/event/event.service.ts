@@ -4,6 +4,15 @@ import type { ICreateEvent, IUpdateEvent } from "./event.interface.js";
 
 
 const createEventDB = async(payload: ICreateEvent, organizerId: number)=>{
+    // Validate total seats
+    if(payload.total_seats <= 0){
+        throw new AppError(400, "Total seats must be greater than 0");
+    }
+
+    // Validate price
+    if(payload.price < 0){
+        throw new AppError(400, "Price cannot be negative");
+    }
     const result = await pool.query(
         `INSERT INTO events (title, description, category, date, location, total_seats, available_seats, price, organizer_id)
         VALUES ($1,$2,$3,$4,$5,$6,$6,$7,$8) RETURNING * `,
